@@ -17,17 +17,17 @@
 <table>
   <tr><th width="50%">Videos</th><th width="50%">Music library</th></tr>
   <tr>
-    <td><img src="docs/screenshots/video-floating.png" alt="A floating video above the downloaded videos list" width="100%"></td>
-    <td><img src="docs/screenshots/music-library.png" alt="Liked songs with search, sort, play and shuffle controls" width="100%"></td>
+    <td><img src="docs/screenshots/phone-blender-studio.png" alt="Spring and Sprite Fright in the Videos tab" width="100%"></td>
+    <td><img src="docs/screenshots/phone-liked-songs.png" alt="Liked songs with Tycho’s A Walk in the mini-player" width="100%"></td>
   </tr>
-  <tr><th>Video playback</th><th>Playlist editing</th></tr>
+  <tr><th>Video playback</th><th>Music player</th></tr>
   <tr>
-    <td><img src="docs/screenshots/video-player.png" alt="A paused video with seek, full screen and settings controls" width="100%"></td>
-    <td><img src="docs/screenshots/playlist-undo.png" alt="Undo or confirm removing a song from a playlist" width="100%"></td>
+    <td><img src="docs/screenshots/phone-spring.png" alt="Spring by Blender Studio with playback controls and the video queue" width="100%"></td>
+    <td><img src="docs/screenshots/phone-tycho.png" alt="Tycho’s A Walk in the expanded music player" width="100%"></td>
   </tr>
 </table>
 
-<sub>Standard Android phone layout with synthetic media and a staged library.</sub>
+<sub>Demo phone profile featuring <a href="https://www.youtube.com/@BlenderStudio">Blender Studio</a> and <a href="https://tycho.bandcamp.com/album/dive">Tycho</a>. The library, queues, and playback positions are staged.</sub>
 
 ## Features
 
