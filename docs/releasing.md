@@ -5,13 +5,13 @@ Android versions come from [app/build.gradle.kts](../compose/app/build.gradle.kt
 ## Prepare and validate
 
 1. Review user-visible changes. Update the [Wiki](https://github.com/anthology-app/android/wiki/Home), README and relevant developer guides.
-2. Increase both `versionName` and `versionCode` beyond every distributed build. The initial compatibility floor is 0.7.2 / 9. Keep `com.vysp3r.anthology` and the [pinned signing certificate](../compose/release-signing.sha256).
-3. Run the [build and focused emulator checks](../DEVELOPMENT.md) with synthetic data. Report live provider tests separately. Test an in-place upgrade from the previous signed APK before publication. Verify the library, playlists, downloaded files, settings and pairing survive.
+2. Increase both `versionName` and `versionCode` beyond every distributed build. The initial version floor is 0.7.2 / 9. Keep `com.vysp3r.anthology` and the [pinned signing certificate](../compose/release-signing.sha256).
+3. Run the [build and focused emulator checks](../DEVELOPMENT.md) with synthetic data. Report live provider tests separately. Test a clean install. When a previous GitHub release exists, also test an in-place upgrade from its APK and verify the library, playlists, downloaded files, settings and pairing survive.
 4. Merge the reviewed pull request. Wait for [CI on main](https://github.com/anthology-app/android/actions/workflows/android.yml) to pass. Confirm the exact commit before tagging.
 
 ## Signing environment
 
-Keep the `android-release` GitHub environment restricted to version tags with a required reviewer. Before the first tag, the signing custodian must configure its protected secrets through an approved private channel.
+Keep the `android-release` GitHub environment restricted to version tags with a required reviewer. Store the following secrets only in that environment on GitHub.
 
 | Secret | Purpose |
 | --- | --- |
@@ -36,6 +36,6 @@ Download the encrypted mapping from the Actions run before it expires. Decrypt i
 
 ## Review and publish
 
-1. Open [GitHub Releases](https://github.com/anthology-app/android/releases) and review the draft. Check its tag and the universal APK, `.apk.sha256` and `.apk.json` files. Download all three to a clean directory. Run `sha256sum -c anthology-VERSION-android.apk.sha256` there. From the repository, run `python3 compose/scripts/release.py verify --apk /path/to/anthology-VERSION-android.apk --previous /path/to/previous.apk` with ANDROID_HOME set.
-2. Replace generated notes with user-facing changes using [the template](../compose/releases/TEMPLATE.md). Include the [installation guide](https://github.com/anthology-app/android/wiki/Installation) and any upgrade limitations. Use the tag history for the first release and a comparison between GitHub tags afterward. Keep test logs in Actions.
+1. Open [GitHub Releases](https://github.com/anthology-app/android/releases) and review the draft. Check its tag and the universal APK, `.apk.sha256` and `.apk.json` files. Download all three to a clean directory. Run `sha256sum -c anthology-VERSION-android.apk.sha256` there. From the repository, run `python3 compose/scripts/release.py verify --apk /path/to/anthology-VERSION-android.apk` with ANDROID_HOME set. After the first GitHub release, append `--previous /path/to/previous.apk` using the preceding GitHub APK.
+2. Replace generated notes with user-facing changes using [the template](../compose/releases/TEMPLATE.md). Include the [installation guide](https://github.com/anthology-app/android/wiki/Installation) in the release notes. Use the tag history for the first release and a comparison between GitHub tags afterward. Keep test logs in Actions.
 3. After review, publish manually and confirm the stable release is marked Latest. Test the Obtainium entry. GitHub locks release assets on publication. Fix issues with a newer version and leave published tags and files in place.
