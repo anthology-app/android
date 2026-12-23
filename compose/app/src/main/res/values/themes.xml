@@ -1,0 +1,17 @@
+<resources>
+    <!-- Parent for shared legacy native dialog resources; no Tauri dependency. -->
+    <style name="Theme.glasshaven_native" parent="Theme.AppCompat.DayNight.NoActionBar" />
+    <style name="Theme.Glasshaven.Platform" parent="android:style/Theme.Material.Light.NoActionBar" />
+    <!-- Compose and platform Views must agree, including standalone/private Web. -->
+    <style name="Theme.Glasshaven.Compose.Base" parent="Theme.Glasshaven.Platform">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/glasshaven_browser_accent</item>
+        <item name="android:colorBackground">@color/glasshaven_startup_background</item>
+        <item name="android:windowBackground">@color/glasshaven_startup_background</item>
+        <item name="android:statusBarColor">@color/glasshaven_startup_background</item>
+        <item name="android:navigationBarColor">@color/glasshaven_startup_background</item>
+        <item name="android:windowLightStatusBar">@bool/glasshaven_light_bars</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.Glasshaven.Compose" parent="Theme.Glasshaven.Compose.Base" />
+</resources>

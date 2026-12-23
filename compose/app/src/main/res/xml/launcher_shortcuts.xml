@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="music" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/shortcut_music">
+        <intent android:action="com.vysp3r.anthology.OPEN_MUSIC" android:targetPackage="com.vysp3r.anthology" android:targetClass="com.vysp3r.anthology.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="videos" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/shortcut_videos">
+        <intent android:action="com.vysp3r.anthology.OPEN_VIDEOS" android:targetPackage="com.vysp3r.anthology" android:targetClass="com.vysp3r.anthology.MainActivity" />
+    </shortcut>
+</shortcuts>

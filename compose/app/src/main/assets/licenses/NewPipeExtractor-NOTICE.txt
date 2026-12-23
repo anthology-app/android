@@ -1,0 +1,12 @@
+NewPipe Extractor v0.27.1
+Copyright Team NewPipe and contributors.
+https://github.com/TeamNewPipe/NewPipeExtractor/tree/v0.27.1
+
+Licensed under the GNU General Public License, version 3 or any later version.
+The complete license text is included in NewPipeExtractor-COPYING.txt.
+The dependency is unmodified and pinned in compose/app/build.gradle.kts.
+Source and build instructions for this application are available at:
+https://github.com/anthology-app/android
+
+NewPipe Extractor parses public YouTube and YouTube Music responses on the device.
+Anthology does not supply an account, login cookie, or external extraction server.

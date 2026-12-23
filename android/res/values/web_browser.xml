@@ -1,0 +1,10 @@
+<resources>
+    <color name="glasshaven_browser_accent">#356ac3</color>
+    <style name="Glasshaven.WebDialog" parent="">
+        <item name="android:colorAccent">@color/glasshaven_browser_accent</item>
+        <item name="android:textColorPrimary">@color/glasshaven_startup_text</item>
+        <item name="android:colorBackground">@color/glasshaven_startup_background</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+    </style>
+</resources>

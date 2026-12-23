@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Glasshaven" parent="Theme.glasshaven_native">
+        <item name="android:windowBackground">@color/glasshaven_startup_background</item>
+        <item name="android:statusBarColor">@color/glasshaven_startup_background</item>
+        <item name="android:navigationBarColor">@color/glasshaven_startup_background</item>
+        <item name="android:windowLightStatusBar">@bool/glasshaven_light_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/glasshaven_light_bars</item>
+    </style>
+</resources>

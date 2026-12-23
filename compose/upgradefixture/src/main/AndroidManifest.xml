@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:allowBackup="false" android:label="Isolated upgrade fixture" />
+    <instrumentation android:name="androidx.test.runner.AndroidJUnitRunner" android:targetPackage="com.vysp3r.anthology" android:functionalTest="true" />
+</manifest>

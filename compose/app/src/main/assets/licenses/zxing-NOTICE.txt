@@ -1,0 +1,5 @@
+ZXing core 3.5.3
+Copyright ZXing authors. Licensed under the Apache License, Version 2.0.
+Project: https://github.com/zxing/zxing/tree/zxing-3.5.3
+License text is included in commons-lang-LICENSE.txt (Apache License 2.0).
+Used only for local QR encoding; no Google Play Services or network runtime.

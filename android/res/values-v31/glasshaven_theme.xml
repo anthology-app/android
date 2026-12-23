@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.Glasshaven" parent="Theme.glasshaven_native">
+        <item name="android:windowBackground">@color/glasshaven_startup_background</item>
+        <item name="android:statusBarColor">@color/glasshaven_startup_background</item>
+        <item name="android:navigationBarColor">@color/glasshaven_startup_background</item>
+        <item name="android:windowSplashScreenBackground">@color/glasshaven_startup_background</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/glasshaven_startup_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="android:windowLightStatusBar">@bool/glasshaven_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/glasshaven_light_bars</item>
+    </style>
+</resources>

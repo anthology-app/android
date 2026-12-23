@@ -1,0 +1,5 @@
+<resources>
+    <string name="shortcut_music">Music</string>
+    <string name="shortcut_passwords">Passwords</string>
+    <string name="shortcut_videos">Videos</string>
+</resources>

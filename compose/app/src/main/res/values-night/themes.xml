@@ -1,0 +1,4 @@
+<resources>
+    <!-- Supply real dark widget defaults: text, hints, icons, popups and controls. -->
+    <style name="Theme.Glasshaven.Platform" parent="android:style/Theme.Material.NoActionBar" />
+</resources>

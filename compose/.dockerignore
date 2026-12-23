@@ -1,0 +1,4 @@
+# Toolchain only: no sources, outputs, private material, caches or APKs enter image.
+**
+!Dockerfile
+!.dockerignore

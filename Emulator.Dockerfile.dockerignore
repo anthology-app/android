@@ -1,0 +1,4 @@
+**
+!Emulator.Dockerfile
+!scripts/
+!scripts/emulator-entrypoint.sh

@@ -1,0 +1,5 @@
+<resources>
+    <color name="glasshaven_startup_background">#101318</color>
+    <color name="glasshaven_startup_text">#f2f5fa</color>
+    <bool name="glasshaven_light_bars">false</bool>
+</resources>

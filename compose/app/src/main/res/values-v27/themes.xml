@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Glasshaven.Compose" parent="Theme.Glasshaven.Compose.Base">
+        <item name="android:windowLightNavigationBar">@bool/glasshaven_light_bars</item>
+    </style>
+</resources>

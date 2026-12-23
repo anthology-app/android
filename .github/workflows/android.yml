@@ -1,0 +1,102 @@
+name: Android CI
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Android build and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Check release policy and portable library
+        run: |
+          python3 -B compose/scripts/test-release.py
+          python3 -B compose/scripts/test-ci-release.py
+          python3 -B compose/scripts/sync-shared-schema.py --check
+      - name: Build pinned Android toolchain
+        run: docker build -t glasshaven/compose-android-build:2026-11-jdk27 -f compose/Dockerfile .
+      - name: Build, run unit tests and lint
+        run: |
+          sh compose/scripts/build.sh :app:assembleDebug :app:testDebugUnitTest \
+            :app:assembleDebugAndroidTest :app:lintDebug :app:assembleRelease
+
+  release-draft:
+    name: Prepare release draft
+    if: github.repository == 'anthology-app/android' && github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: android-release
+    permissions:
+      contents: write
+    concurrency: android-release
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tag, commit and release history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B compose/scripts/ci-release.py check
+      - name: Build release and retain the matching mapping in this job
+        run: |
+          docker build -t glasshaven/compose-android-build:2026-11-jdk27 -f compose/Dockerfile .
+          sh compose/scripts/build.sh :app:assembleRelease
+      - name: Sign and verify the candidate
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MAPPING_PASSPHRASE: ${{ secrets.MAPPING_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${ANDROID_KEYSTORE_BASE64:?Missing signing key}" "${ANDROID_KEYSTORE_PASSWORD:?Missing signing password}" "${MAPPING_PASSPHRASE:?Missing mapping passphrase}"
+          signing=$(mktemp -d "$RUNNER_TEMP/signing.XXXXXXXX")
+          trap 'rm -f "$signing/release.p12" "$signing/password"; rmdir "$signing"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$signing/release.p12"
+          printf '%s\n' "$ANDROID_KEYSTORE_PASSWORD" > "$signing/password"
+          unset ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -e ANTHOLOGY_SIGNING_DIR=/signing -v "$signing:/signing:ro" \
+            -v "$PWD:/work/native-client" glasshaven/compose-android-build:2026-11-jdk27 \
+            python3 -B scripts/release.py sign
+          printf '%s' "$MAPPING_PASSPHRASE" | gpg --batch --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --output "$RUNNER_TEMP/mapping.txt.gpg" artifacts/*.mapping.txt
+      - name: Retain encrypted R8 mapping for private archival
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mapping-${{ github.ref_name }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mapping.txt.gpg
+          if-no-files-found: error
+      - name: Verify signed files and prepare GitHub draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sdk=$(docker create glasshaven/compose-android-build:2026-11-jdk27)
+          trap 'docker rm "$sdk" >/dev/null' EXIT
+          export ANDROID_HOME="$RUNNER_TEMP/sdk"
+          mkdir -p "$ANDROID_HOME/build-tools"
+          docker cp "$sdk:/opt/android-sdk/build-tools/37.0.0" "$ANDROID_HOME/build-tools/"
+          docker cp "$sdk:/opt/java" "$RUNNER_TEMP/java"
+          export JAVA_HOME="$RUNNER_TEMP/java" PATH="$RUNNER_TEMP/java/bin:$PATH"
+          python3 -B compose/scripts/ci-release.py draft
