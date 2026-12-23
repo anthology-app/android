@@ -15,19 +15,19 @@
 </p>
 
 <table>
-  <tr><th width="50%">Music library</th><th width="50%">Music player</th></tr>
+  <tr><th width="50%">Videos</th><th width="50%">Music library</th></tr>
   <tr>
-    <td><img src="docs/screenshots/music-library.png" alt="Browsing songs with playback controls below the list" width="100%"></td>
-    <td><img src="docs/screenshots/music-player.png" alt="Expanded music player with seek and transport controls" width="100%"></td>
+    <td><img src="docs/screenshots/video-floating.png" alt="A floating video above the downloaded videos list" width="100%"></td>
+    <td><img src="docs/screenshots/music-library.png" alt="Liked songs with search, sort, play and shuffle controls" width="100%"></td>
   </tr>
-  <tr><th>Video playback</th><th>Up next</th></tr>
+  <tr><th>Video playback</th><th>Playlist editing</th></tr>
   <tr>
-    <td><img src="docs/screenshots/video-player.png" alt="Video with playback, full screen and settings controls" width="100%"></td>
-    <td><img src="docs/screenshots/queue.png" alt="Queue tools and the currently playing item" width="100%"></td>
+    <td><img src="docs/screenshots/video-player.png" alt="A paused video with seek, full screen and settings controls" width="100%"></td>
+    <td><img src="docs/screenshots/playlist-undo.png" alt="Undo or confirm removing a song from a playlist" width="100%"></td>
   </tr>
 </table>
 
-<sub>Android emulator captures of the compact and Flip layouts with synthetic media and staged queues.</sub>
+<sub>Standard Android phone layout with synthetic media and a staged library.</sub>
 
 ## Features
 
@@ -62,8 +62,6 @@ These services are off by default. See [what each service receives](https://gith
 - **DeArrow** offers community titles and thumbnails. Choose **Show original** to see the original metadata.
 - **Return YouTube Dislike** shows estimated dislike counts.
 
-## Installation
-
-Anthology requires Android 11 or newer. See the [installation guide](https://github.com/anthology-app/android/wiki/Installation) for signed APKs, Obtainium, and upgrades. Until the first stable build appears on [GitHub Releases](https://github.com/anthology-app/android/releases), you can [build Anthology Dev](DEVELOPMENT.md).
+## Credits
 
 See [asset attribution](docs/ATTRIBUTION.md) and [third-party dependencies](docs/DEPENDENCIES.md).
