@@ -36,15 +36,6 @@ internal fun FullscreenVideo(player: Player, onExit: () -> Unit, controls: Boole
             previousBehavior?.let { controller.systemBarsBehavior = it }
         }
     }
-    SideEffect {
-        if (android.os.Build.VERSION.SDK_INT >= 30) window?.let {
-            val attributes = it.attributes
-            if (attributes.fitInsetsTypes != 0) {
-                attributes.setFitInsetsTypes(0)
-                it.attributes = attributes
-            }
-        }
-    }
     Surface(Modifier.fillMaxSize(), color = Color.Black) {
         Box(Modifier.fillMaxSize()) {
             VideoSurface(player, Modifier.fillMaxSize(), controls = controls, options = videoOptions)

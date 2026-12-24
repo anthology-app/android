@@ -1617,10 +1617,10 @@ private fun MediaBrowseState.MediaScreenBody(route: String, profileId: String, a
     FullscreenOrientation(videoFullscreen && activeVideo != null)
     activeVideo?.let { video ->
         val closeWatch = { if (videoFullscreen) videoFullscreen = false else closeVideo() }
-        androidx.compose.ui.window.Dialog(onDismissRequest = closeWatch,
-            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-            if (videoFullscreen && NativeVideoSession.player != null) {
-                FullscreenVideo(NativeVideoSession.player!!, onExit = { videoFullscreen = false }, videoOptions = { visible ->
+        val fullscreenPlayer = NativeVideoSession.player.takeIf { videoFullscreen }
+        PlayerDialog(onDismissRequest = closeWatch, fullscreen = fullscreenPlayer != null) {
+            if (fullscreenPlayer != null) {
+                FullscreenVideo(fullscreenPlayer, onExit = { videoFullscreen = false }, videoOptions = { visible ->
                     VideoPlayerOptions(profileId, true, { videoFullscreen = false },
                         { showItemMenu(NativeVideoSession.itemFor(profileId) ?: video) }, visible)
                 })

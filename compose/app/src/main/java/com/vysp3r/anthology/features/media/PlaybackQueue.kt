@@ -43,9 +43,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -111,28 +109,9 @@ internal fun MusicPlayerSheet(snapshot: JSONObject, queueExpanded: Boolean,
         animationSpec = if (draggingPlayer || LocalReducedMotion.current) snap() else spring(), label = "Player drag")
     val dismissPlayer by rememberUpdatedState(onDismiss)
     val dismissDistance = with(LocalDensity.current) { 72.dp.toPx() }
-    Dialog(onDismissRequest = back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    PlayerDialog(onDismissRequest = back, fullscreen = fullscreenContent != null, background = MaterialTheme.colorScheme.surface) {
         CompactStatusBar()
         KeepExpandedPlayerAwake(stayAwake)
-        // Older Compose floating dialogs may retain platform bar fitting on API36.
-        // Let AppScreen own the insets across the complete fullscreen window.
-        val window = (LocalView.current.parent as? DialogWindowProvider)?.window
-        val lightBars = MaterialTheme.colorScheme.surface.luminance() > .5f
-        SideEffect {
-            window?.let {
-                androidx.core.view.WindowCompat.getInsetsController(it, it.decorView).apply {
-                    isAppearanceLightStatusBars = lightBars
-                    isAppearanceLightNavigationBars = lightBars
-                }
-            }
-            if (android.os.Build.VERSION.SDK_INT >= 30) window?.let {
-                val attributes = it.attributes
-                if (attributes.fitInsetsTypes != 0) {
-                    attributes.setFitInsetsTypes(0)
-                    it.attributes = attributes
-                }
-            }
-        }
         BackHandler(onBack = back)
         val compact = LocalAppLayout.current == AppLayout.Compact
         if (fullscreenContent != null) fullscreenContent()
