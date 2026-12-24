@@ -156,6 +156,32 @@ class MediaPresentationTest {
         compose.onNodeWithText("Up next").assertDoesNotExist()
     }
 
+    @Test fun watchDialogRestoresSystemBarContrastAfterFullscreen() {
+        val fullscreen = mutableStateOf(false)
+        val mode = mutableStateOf(AppearanceMode.Light)
+        var window: android.view.Window? = null
+        compose.setContent { AnthologyTheme(AppearancePreferences(mode = mode.value)) {
+            PlayerDialog(onDismissRequest = {}, fullscreen = fullscreen.value) {
+                val view = androidx.compose.ui.platform.LocalView.current
+                SideEffect { window = (view.parent as androidx.compose.ui.window.DialogWindowProvider).window }
+                if (!fullscreen.value) AppScreen("Now watching") { Text("Video fixture") }
+            }
+        } }
+        fun checkBars(light: Boolean) = compose.runOnIdle {
+            val dialog = requireNotNull(window)
+            val bars = androidx.core.view.WindowCompat.getInsetsController(dialog, dialog.decorView)
+            assertEquals(light, bars.isAppearanceLightStatusBars)
+            assertEquals(light, bars.isAppearanceLightNavigationBars)
+        }
+        checkBars(true)
+        compose.runOnIdle { fullscreen.value = true }
+        checkBars(false)
+        compose.runOnIdle { fullscreen.value = false }
+        checkBars(true)
+        compose.runOnIdle { mode.value = AppearanceMode.Dark }
+        checkBars(false)
+    }
+
     @Test fun fullscreenPlayerSystemBarsFollowAppTheme() {
         val mode = mutableStateOf(AppearanceMode.Light)
         var playerWindow: android.view.Window? = null

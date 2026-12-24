@@ -11,6 +11,7 @@
   <a href="https://github.com/anthology-app/android/wiki/Home">User guide</a> ·
   <a href="docs/README.md">Developer docs</a> ·
   <a href="https://github.com/anthology-app/android/issues">Issue tracker</a> ·
+  <a href="LICENSE">GPL-3.0-only</a> ·
   <a href="https://github.com/anthology-app/desktop">Desktop</a>
 </p>
 
